@@ -26,21 +26,9 @@
 % 			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ is the next number after \texttt{x} with the same number of bits set.
 % 			\item \verb@rep(b,0,K) rep(i,0,(1 << K))@ \\ \verb@  if (i & 1 << b) D[i] += D[i^(1 << b)];@ computes all sums of subsets.
 % 		\end{itemize}
-	\section{Bitwise Identities}
+	% \section{Bitwise Identities}
 
-	\subsection*{Some properties of bitwise operations}
-	\begin{itemize}
-	  \item $a|b = a\oplus b + a\&b$
-	  \item $a\oplus(a\&b) = (a|b)\oplus b$
-	%   \item $b\oplus(a\&b) = (a|b)\oplus a$
-	  \item $(a\&b)\oplus(a|b) = a\oplus b$
-	\end{itemize}
 
-	\subsection*{Addition}
-	\begin{itemize}
-	  \item $a+b = a|b + a\&b$
-	  \item $a+b = a\oplus b + 2(a\&b)$
-	\end{itemize}
 
 	% \subsection*{Subtraction}
 	% \begin{itemize}
@@ -71,3 +59,67 @@
 
 % 	% \kactlimport{Unrolling.h}
 % 	\kactlimport{SIMD.h}
+
+	\subsection*{Bitwise Identities}
+	\begin{itemize}
+	  \item $a|b = a\oplus b + a\&b$
+	  \item $a\oplus(a\&b) = (a|b)\oplus b$
+	%   \item $b\oplus(a\&b) = (a|b)\oplus a$
+	  \item $(a\&b)\oplus(a|b) = a\oplus b$
+	% \end{itemize}
+
+	% \subsection*{Addition}
+	% \begin{itemize}
+	  \item $a+b = a|b + a\&b$
+	  \item $a+b = a\oplus b + 2(a\&b)$
+	\end{itemize}
+
+
+\subsection*{Stuff}
+\begin{itemize}
+	\item
+	$\min(a,b) = a+b-\max(a,b)$
+	\item
+	$a=p_i-p_j,\ b=q_i-q_j,\ 
+	\max(|a|,|b|)=\frac{1}{2}(|a+b|+|a-b|)$
+\end{itemize}
+
+\subsection*{Tree DP vector merging complexity}
+
+\begingroup
+\small
+\sloppy
+\textbf{1.} If $dp[node]$ has length at most $sz(gr[node])$, then the total work in the pseudocode is actually $O(n^2)$. Because, each pair of nodes is counted $O(1)$ times,
+since its LCA is unique.
+
+\begin{lstlisting}[language=raw]
+dfs(u):
+  for each child v of u:
+    dfs(v)
+
+  dp[u] = {0}   // or whatever the base case is
+  for each child v of u:
+    temp = array of length (len(dp[u]) + len(dp[v]) - 1)
+
+    for i in 0..len(dp[u])-1:
+        for j in 0..len(dp[v])-1:
+            temp[i+j] = combine(temp[i+j], dp[u][i], dp[v][j])
+
+    dp[u] = temp
+
+calc_dp(root)
+\end{lstlisting}
+
+
+
+\textbf{2.} If vector lengths are further capped at k, meaning 
+$O(\min(sz(gr[node]), k))$, total
+work becomes $O(nk)$, despite individual merges apparently costing $O(k^2)$.
+
+\textbf{3.} So if color $c$ occurs $k_c$ times and its DP
+costs $O(nk_c)$, then
+\[
+\sum_c O(nk_c)=O(n^2),
+\qquad \sum_c k_c=n.
+\]
+\endgroup
