@@ -3,12 +3,12 @@
  * Date: 
  * Description:
  */
+// dont use define int long long
 // Automaton that accepts all substrings of input strings.
 // Transitions: Transition u --c--> v appends 'c' to all strings in u into state v (len(v) >= len(u) + 1).
 // Substrings in state u form a contiguous length interval [len(link(u)) + 1, len(u)].
 // Suffix Link: State containing the longest suffix of u (has larger endpos set, smaller len) (forms a tree).
 // for 1 string's distinct substr count for every prefix, do ans += koyta(last) after each character.
-// dont use define int long long
 
 // Each state represents a set of substrings sharing the exact same endpos set.
 // Endpos set of a substring : SET of (stringID, endPosInStr)
@@ -21,6 +21,10 @@
 // (i.e. all substrings you hold are present in in string_ID)
 // but the ancestors dont know that they are also present in string_ID. so small to large.
 // clones are states too. but they are not directly in ANY string_ID.
+
+// each leaf's longest string = a prefix of the whole string
+// number of leaves = number of prefixes occuring exactly once
+// for leaves, size of endpos set = 1. For inner nodes, >= 2
 struct SAM {
     struct State { 
         int link = -1, len = 0;

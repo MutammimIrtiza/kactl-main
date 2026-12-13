@@ -4,7 +4,13 @@
  * Description:
  */
 #pragma once
-
+// each state of the automaton is a prefix of some string.
+// suffix link of current state is the state which is the longest suffix of current state.
+// terminal link is the first state in the chain of suffix links having output = true
+// if no valid link/terminal link exists, it points to root (0)
+// suffix links form a tree. (also terminal links)
+// usually if you visit a node and do sth, you probably also want to visit all terminal links and do the same
+// length of path to root following term links : O(root(n)) !
 struct Aho{
  static const int K=26; // alphabet size
  struct Vertex{

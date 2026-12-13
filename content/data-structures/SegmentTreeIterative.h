@@ -9,13 +9,14 @@
  * Status: stress-tested
  */
 #pragma once
-using T = ll;
+
 struct Seg {
+    using T = ll;
     int n, m=1;
     vector<T> t;
-    const T unit = -inf;   // identity element
+    T unit = -inf;   // identity element
 
-    Seg(int _n): n(_n) {
+    Seg(int _n = 0): n(_n) {
         while(m<n) m<<=1;
         t.assign(2*m, unit);
     }

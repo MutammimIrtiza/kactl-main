@@ -3,17 +3,18 @@
  * Date: 
  * Description:
  */
-sz - 2 // no. of distinct palindromes
-no. of unique palindromes is linear !!! may use with hashing
+no. of distinct palindromes is linear !!! may use with hashing
+- no. of distinct palindromes = sz - 2
 
-use cnt during construction. After extend(i):
-last = node representing the longest palindrome ending at pos i
-pt.t[pt.last].cnt; // no. of pals ending here, smaller included
+you can use cnt DURING construction. Because after extend(i):
+- last = node representing the longest pal ending at pos i
+- pt.t[pt.last].cnt = no. of pals ending here, smaller included
+- so you can maintain running sum of total no. of pal substr
+- multiple i can end up in one node.
 
-use oc after calc. 
-t[i].oc //no. of occurence of this exact pal[smaller excluded]
-sum(t[i].oc) // total no. of palindromic substrings
-
+use oc AFTER calc_occurrences():
+t[i].oc = no. of occurence of this exact pal [smaller excluded]
+also, sum(t[i].oc) = total no. of palindromic substrings
 struct PalindromicTree {
   struct node {
     int nxt[26]; // transitions (adding char to both ends)
@@ -21,7 +22,7 @@ struct PalindromicTree {
     int st, en;  // start and end index in original string
     int link;    // suffix link (largest palindromic suffix)
     ll cnt;      // no. of palindromic suffixes ending here
-    ll oc;       // no. of occurrences of this palindrome
+    ll oc;  // no. of occurrences of this palindrome after calc
   };
   string s;
   vector<node> t;

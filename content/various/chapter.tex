@@ -62,6 +62,7 @@
 
 	\subsection*{Bitwise Identities}
 	\begin{itemize}
+	  \setlength{\itemsep}{0pt}
 	  \item $a|b = a\oplus b + a\&b$
 	  \item $a\oplus(a\&b) = (a|b)\oplus b$
 	%   \item $b\oplus(a\&b) = (a|b)\oplus a$
@@ -85,9 +86,10 @@
 \end{itemize}
 
 \subsection*{Grundy Numbers}
-\small
+\footnotesize
+Applicable for finite impartial game under normal play:\newline
 For each game state, its Grundy number = the mex of the Grundy numbers of all states reachable from it in one move.\newline
-For multiple independent games, xor their Grundy numbers: a zero xor means the previous player wins, while a nonzero xor means the next player can force a win, 
+For multiple independent games, xor their Grundy numbers: a zero xor $=>$ the previous player wins. a nonzero xor $=>$ the next player wins. 
 
 \subsection*{Tree DP vector merging complexity}
 
